@@ -1,0 +1,16 @@
+# MémoCore - Protection des fichiers PDF
+# Aucun accès direct aux PDF - passe par display_pdf.php uniquement
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule mod_access_compat.c>
+    Deny from all
+</IfModule>
+# Bloquer le téléchargement direct même si les règles ci-dessus échouent
+<FilesMatch "\.pdf$">
+    <IfModule mod_headers.c>
+        Header set Content-Disposition "inline"
+        Header set X-Content-Type-Options "nosniff"
+        Header always set Cache-Control "no-store, no-cache"
+    </IfModule>
+</FilesMatch>

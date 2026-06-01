@@ -1,0 +1,15 @@
+# MémoCore - Protection des fichiers
+# Interdire l'accès direct au dossier uploads
+RewriteEngine On
+
+# Bloquer l'accès direct aux PDF
+RewriteCond %{REQUEST_URI} ^.*uploads/memoires/.*\.pdf$ [NC]
+RewriteRule .* - [F,L]
+
+# Bloquer l'accès aux fichiers de config
+RewriteCond %{REQUEST_URI} ^.*config/.*$ [NC]
+RewriteRule .* - [F,L]
+
+# Bloquer l'accès aux modèles
+RewriteCond %{REQUEST_URI} ^.*app/models/.*$ [NC]
+RewriteRule .* - [F,L]
